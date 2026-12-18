@@ -6,6 +6,15 @@ los pendientes. Las entradas más recientes van arriba.
 
 ---
 
+## 2026-12-18 · v1.26.2 — Actualizaciones sin pasos manuales
+- Pedido: no tener que explicarle a cada usuario cómo limpiar la caché tras cada versión.
+- Causa: el service worker ya era «red primero», pero su `fetch` pasaba por la caché HTTP del
+  navegador y GitHub Pages sirve con `max-age=600`; la «red» devolvía la copia vieja hasta 10 min.
+- Decisión: `cache:"no-cache"` en el `fetch` del SW y `cache:"reload"` en el precache. `CACHE` ya
+  solo se sube al agregar/renombrar archivos estáticos.
+- Se mantiene que NO recarga sola: avisa con «Recargar» (puede haber una nómina sin guardar).
+- Limitación: quien tenga una versión anterior a 1.26.2 aún necesita refrescar una última vez.
+
 ## 2026-12-18 · v1.26.1 — Botón del reporte arriba en la ficha
 - Al probar en el sitio real el botón «no salía»: estaba al final de una lista larga de
   faltas. Se movió bajo los totales. Regla: acciones de la ficha arriba, no tras el historial.

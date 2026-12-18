@@ -2,8 +2,9 @@
 // internet. Precachea los archivos estáticos y mantiene en caché los scripts
 // del CDN de Firebase; el tráfico de Firestore (firestore.googleapis.com) no
 // pasa por aquí: lo maneja la caché persistente del propio SDK.
-// Cambiar CACHE al modificar archivos estáticos, para forzar la renovación.
-const CACHE = "uem-arutam-v17";
+// Cambiar CACHE al agregar o renombrar archivos estáticos. Los cambios de contenido
+// no lo necesitan: los archivos propios se revalidan con el servidor en cada carga.
+const CACHE = "uem-arutam-v18";
 
 // Cuánto se espera a la red antes de servir la copia guardada. Con internet
 // lento igual se abre la app (desde caché); sin internet falla enseguida.
@@ -54,7 +55,10 @@ const ESTATICOS = [
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
-    caches.open(CACHE).then((c) => c.addAll(ESTATICOS)).then(() => self.skipWaiting())
+    // cache:"reload" evita guardar copias viejas de la caché HTTP del navegador.
+    caches.open(CACHE)
+      .then((c) => c.addAll(ESTATICOS.map((u) => new Request(u, { cache: "reload" }))))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -97,7 +101,12 @@ async function cachePrimero(request) {
 
 async function redPrimero(request) {
   try {
-    const resp = await conLimiteDeTiempo(fetch(request), ESPERA_RED_MS);
+    // cache:"no-cache" = revalidar con el servidor (304 barato si no cambió).
+    // Sin esto, GitHub Pages (max-age=600) entrega la copia vieja hasta 10 min
+    // después de un despliegue. Se usa request.url porque las navegaciones no
+    // admiten un RequestInit.
+    const resp = await conLimiteDeTiempo(
+      fetch(request.url, { cache: "no-cache", credentials: "same-origin" }), ESPERA_RED_MS);
     if (resp.ok) {
       const copia = resp.clone();
       caches.open(CACHE).then((c) => c.put(request, copia));

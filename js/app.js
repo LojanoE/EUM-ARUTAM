@@ -101,14 +101,37 @@ if ("serviceWorker" in navigator) {
   // significa que se desplegó una versión nueva. No se recarga solo (podría
   // haber una nómina sin guardar): se avisa y el usuario decide cuándo.
   const habiaControlador = Boolean(navigator.serviceWorker.controller);
-  navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (!habiaControlador) return;
+  let avisadoVersionNueva = false;
+  const avisarVersionNueva = () => {
+    if (avisadoVersionNueva) return;
+    avisadoVersionNueva = true;
     notificarAccion(
       "Hay una versión nueva de la aplicación.", "Recargar",
       () => location.reload());
+  };
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (habiaControlador) avisarVersionNueva();
   });
-  navigator.serviceWorker.register("sw.js").catch(err =>
-    console.warn("No se pudo registrar el service worker:", err));
+  navigator.serviceWorker.register("sw.js")
+    .then(reg => {
+      // Quien deja la app abierta (p. ej. la PWA en el celular) no recarga
+      // nunca: al volver a la pestaña, y cada 30 min, se pregunta si hay
+      // una versión nueva. Sin conexión falla en silencio.
+      const comprobarVersion = async () => {
+        if (avisadoVersionNueva || !navigator.onLine) return;
+        try {
+          reg.update().catch(() => {});
+          const txt = await fetch("js/version.js", { cache: "no-store" }).then(r => r.text());
+          const nueva = txt.match(/APP_VERSION\s*=\s*"([^"]+)"/)?.[1];
+          if (nueva && nueva !== APP_VERSION) avisarVersionNueva();
+        } catch { /* sin conexión: se reintenta luego */ }
+      };
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") comprobarVersion();
+      });
+      setInterval(comprobarVersion, 30 * 60 * 1000);
+    })
+    .catch(err => console.warn("No se pudo registrar el service worker:", err));
 }
 
 const lblOffline = document.getElementById("lbl-offline");
