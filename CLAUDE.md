@@ -9,7 +9,7 @@ Web estática (HTML + módulos ES, sin build, sin package.json, sin tests ni lin
 ## Comandos
 
 - Servir en local (los módulos ES no andan con `file://`): `python -m http.server 8080` y abrir `http://localhost:8080/`.
-- Desplegar: `git push origin main` (GitHub Pages publica solo). Las reglas de Firestore, solo si cambian: `firebase deploy --only firestore:rules --project uem-arutam`.
+- Desplegar: `git push origin main` (GitHub Pages publica solo) **y además** `firebase deploy --only hosting --project uem-arutam` (Firebase Hosting, `https://uem-arutam.web.app`, que algunos usuarios usan y NO se actualiza con el push; hacerlo en cada cambio). Las reglas de Firestore, solo si cambian: `firebase deploy --only firestore:rules --project uem-arutam`.
 - Regenerar `seed/*.json` desde los Excel de `DOC/`: `python scripts/extraer_excel.py` (requiere `openpyxl`). `seed/seed.html` carga esos JSON a Firestore.
 
 ## Arquitectura
