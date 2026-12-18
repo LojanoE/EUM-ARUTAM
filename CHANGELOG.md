@@ -4,6 +4,13 @@ Historial de versiones de la app de Registro de Asistencia — UE "Arutam".
 Versionado semántico: MAYOR.MENOR.PARCHE. La versión vigente está en
 `js/version.js` y cada versión tiene su tag de git (`vX.Y.Z`).
 
+## [1.26.1] — 2026-12-18
+
+### Corregido
+- **Ficha del estudiante**: el botón «Imprimir reporte» y las fechas quedaban al final de la ficha,
+  debajo de toda la lista de faltas (más de 100 filas en algunos casos). Ahora están arriba, junto
+  a los totales.
+
 ## [1.26.0] — 2026-12-18
 
 ### Agregado

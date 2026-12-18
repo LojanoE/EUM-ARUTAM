@@ -132,6 +132,18 @@ export async function initEstudiantes(contenedor, ctx) {
           <span>Justificadas<strong>${r.J}</strong></span>
           <span>Atrasos<strong>${r.A}</strong></span>
         </div>
+        <div class="fila-acciones" style="align-items:flex-end; flex-wrap:wrap; gap:0.6rem;">
+          <div>
+            <label for="ficha-desde">Reporte: desde</label>
+            <input type="date" id="ficha-desde" value="${fechaHoy().slice(0, 8)}01">
+          </div>
+          <div>
+            <label for="ficha-hasta">hasta</label>
+            <input type="date" id="ficha-hasta" value="${fechaHoy()}">
+          </div>
+          <button class="secundario" id="ficha-imprimir">Imprimir reporte</button>
+          <button class="secundario" id="ficha-cerrar">Cerrar ficha</button>
+        </div>
         <h4 style="margin:0.4rem 0;">Historial de faltas y atrasos</h4>
         ${faltas.length === 0 ? `<p class="info">Sin faltas ni atrasos registrados.</p>` : `
         <table class="tabla-gestion">
@@ -150,18 +162,6 @@ export async function initEstudiantes(contenedor, ctx) {
               </tr>`).join("")}
           </tbody>
         </table>`}
-        <div class="fila-acciones" style="align-items:flex-end; flex-wrap:wrap; gap:0.6rem;">
-          <div>
-            <label for="ficha-desde">Reporte: desde</label>
-            <input type="date" id="ficha-desde" value="${fechaHoy().slice(0, 8)}01">
-          </div>
-          <div>
-            <label for="ficha-hasta">hasta</label>
-            <input type="date" id="ficha-hasta" value="${fechaHoy()}">
-          </div>
-          <button class="secundario" id="ficha-imprimir">Imprimir reporte</button>
-          <button class="secundario" id="ficha-cerrar">Cerrar ficha</button>
-        </div>
       </div>`;
     fichaContenedor.querySelector("#ficha-imprimir").addEventListener("click", () => {
       const desde = fichaContenedor.querySelector("#ficha-desde").value;

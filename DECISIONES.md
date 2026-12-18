@@ -6,6 +6,10 @@ los pendientes. Las entradas más recientes van arriba.
 
 ---
 
+## 2026-12-18 · v1.26.1 — Botón del reporte arriba en la ficha
+- Al probar en el sitio real el botón «no salía»: estaba al final de una lista larga de
+  faltas. Se movió bajo los totales. Regla: acciones de la ficha arriba, no tras el historial.
+
 ## 2026-12-18 · v1.26.0 — Reporte de asistencia por estudiante
 - Pedido: poder imprimir la asistencia de un solo estudiante (antes solo había el
   reporte consolidado del grado).
