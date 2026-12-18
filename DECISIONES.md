@@ -6,6 +6,12 @@ los pendientes. Las entradas más recientes van arriba.
 
 ---
 
+## 2026-12-18 · v1.27.0 — Aviso de versión nueva grande y centrado
+- Pedido: el aviso pequeño de abajo a la derecha se ignoraba; que salga en el medio y grande.
+- Decisión: ventana modal con «Actualizar ahora» y «Más tarde». Se puede posponer porque alguien
+  puede estar pasando lista; vuelve a salir a los 10 min o al volver a la app. No recarga sola.
+- Si hay asistencia o notas sin guardar, el `beforeunload` de esos módulos igual pregunta antes de recargar.
+
 ## 2026-12-18 · v1.26.2 — Actualizaciones sin pasos manuales
 - Pedido: no tener que explicarle a cada usuario cómo limpiar la caché tras cada versión.
 - Causa: el service worker ya era «red primero», pero su `fetch` pasaba por la caché HTTP del

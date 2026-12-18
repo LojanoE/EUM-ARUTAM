@@ -2,7 +2,7 @@
 import { exigirSesion, cerrarSesion } from "./auth.js";
 import { APP_VERSION } from "./version.js";
 import { leerPreferencias, guardarPreferencias, aplicarPreferencias } from "./preferencias.js";
-import { notificarAccion, notificarError, notificarOk } from "./notificaciones.js";
+import { notificarError, notificarOk, mostrarDialogo } from "./notificaciones.js";
 import { prepararCacheOffline, fechaUltimaPrecarga } from "./offline.js";
 
 const sesion = exigirSesion();
@@ -99,15 +99,39 @@ document.getElementById("btn-salir").addEventListener("click", () => {
 if ("serviceWorker" in navigator) {
   // Si ya había un service worker al cargar, un cambio de controlador
   // significa que se desplegó una versión nueva. No se recarga solo (podría
-  // haber una nómina sin guardar): se avisa y el usuario decide cuándo.
+  // haber una nómina sin guardar): se avisa con una ventana grande en el
+  // centro. «Más tarde» la pospone 10 min y luego vuelve a salir.
   const habiaControlador = Boolean(navigator.serviceWorker.controller);
-  let avisadoVersionNueva = false;
+  const POSPONER_MS = 10 * 60 * 1000;
+  let hayVersionNueva = false;
+  let avisoAbierto = false;
+  let pospuestoHasta = 0;
+
+  const mostrarAvisoVersion = async () => {
+    if (avisoAbierto || Date.now() < pospuestoHasta) return;
+    avisoAbierto = true;
+    const dialogo = document.createElement("dialog");
+    dialogo.className = "modal-confirmar modal-version";
+    dialogo.setAttribute("aria-labelledby", "modal-version-titulo");
+    dialogo.innerHTML = `
+      <form method="dialog">
+        <h2 id="modal-version-titulo">Hay una versión nueva</h2>
+        <p class="modal-mensaje">Pulse <strong>Actualizar ahora</strong> para usar la versión
+          más reciente de la aplicación. Si tiene asistencia o notas sin guardar,
+          guárdelas primero.</p>
+        <div class="modal-acciones">
+          <button type="submit" value="luego" class="secundario">Más tarde</button>
+          <button type="submit" value="actualizar" class="primario" autofocus>Actualizar ahora</button>
+        </div>
+      </form>`;
+    const valor = await mostrarDialogo(dialogo);
+    avisoAbierto = false;
+    if (valor === "actualizar") location.reload();
+    else pospuestoHasta = Date.now() + POSPONER_MS;
+  };
   const avisarVersionNueva = () => {
-    if (avisadoVersionNueva) return;
-    avisadoVersionNueva = true;
-    notificarAccion(
-      "Hay una versión nueva de la aplicación.", "Recargar",
-      () => location.reload());
+    hayVersionNueva = true;
+    mostrarAvisoVersion();
   };
   navigator.serviceWorker.addEventListener("controllerchange", () => {
     if (habiaControlador) avisarVersionNueva();
@@ -116,9 +140,11 @@ if ("serviceWorker" in navigator) {
     .then(reg => {
       // Quien deja la app abierta (p. ej. la PWA en el celular) no recarga
       // nunca: al volver a la pestaña, y cada 30 min, se pregunta si hay
-      // una versión nueva. Sin conexión falla en silencio.
+      // una versión nueva. Sin conexión falla en silencio. Una vez detectada,
+      // ya no se consulta la red: solo se vuelve a mostrar el aviso pospuesto.
       const comprobarVersion = async () => {
-        if (avisadoVersionNueva || !navigator.onLine) return;
+        if (hayVersionNueva) { mostrarAvisoVersion(); return; }
+        if (!navigator.onLine) return;
         try {
           reg.update().catch(() => {});
           const txt = await fetch("js/version.js", { cache: "no-store" }).then(r => r.text());
@@ -130,6 +156,7 @@ if ("serviceWorker" in navigator) {
         if (document.visibilityState === "visible") comprobarVersion();
       });
       setInterval(comprobarVersion, 30 * 60 * 1000);
+      setInterval(() => { if (hayVersionNueva) mostrarAvisoVersion(); }, 60 * 1000);
     })
     .catch(err => console.warn("No se pudo registrar el service worker:", err));
 }

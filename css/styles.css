@@ -960,6 +960,19 @@ dialog::backdrop {
   gap: 0.6rem;
 }
 
+/* Aviso de versión nueva: grande y en el centro para que no se ignore. */
+dialog.modal-version {
+  max-width: 30rem;
+  padding: 2rem 2rem 1.6rem;
+  text-align: center;
+  border-top: 8px solid var(--azul);
+}
+.modal-version h2 { margin: 0 0 0.8rem; font-size: 1.7rem; color: var(--azul); }
+.modal-version .modal-mensaje { font-size: 1.1rem; }
+.modal-version .modal-acciones { flex-direction: column-reverse; align-items: stretch; }
+.modal-version .modal-acciones button { min-height: 52px; font-size: 1.1rem; }
+.modal-version .modal-acciones .primario { font-weight: 700; }
+
 /* Modal "Imprimir por lote" */
 .modal-lote { max-width: 24rem; text-align: left; }
 .modal-lote label { cursor: pointer; }

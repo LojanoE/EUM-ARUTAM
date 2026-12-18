@@ -4,6 +4,13 @@ Historial de versiones de la app de Registro de Asistencia — UE "Arutam".
 Versionado semántico: MAYOR.MENOR.PARCHE. La versión vigente está en
 `js/version.js` y cada versión tiene su tag de git (`vX.Y.Z`).
 
+## [1.27.0] — 2026-12-18
+
+### Mejorado
+- **Aviso de versión nueva**: ahora es una ventana grande en el centro de la pantalla, con el fondo
+  oscurecido y el botón «Actualizar ahora», para que no pase desapercibida. «Más tarde» la pospone
+  10 minutos y luego vuelve a salir.
+
 ## [1.26.2] — 2026-12-18
 
 ### Corregido
