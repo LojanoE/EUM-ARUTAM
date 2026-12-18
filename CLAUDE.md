@@ -24,6 +24,8 @@ Web estática (HTML + módulos ES, sin build, sin package.json, sin tests ni lin
 
 ## Convenciones del repo
 
+- **Regla: siempre desplegar en los dos sitios.** Cada vez que se despliegue (por pedido del usuario), hacer `git push origin main` (GitHub Pages) **y** `firebase deploy --only hosting --project uem-arutam` (Firebase Hosting). Nunca uno sin el otro; al terminar, confirmar al usuario que ambos quedaron publicados.
+
 - Cada cambio sube `js/version.js` (única fuente de la versión), agrega su entrada en `CHANGELOG.md`, y se etiqueta con `git tag vX.Y.Z` (semver). `DECISIONES.md` es la bitácora del *motivo* de cada cambio (pedido, decisión, pendientes); las entradas nuevas van arriba.
 - Si agregas o renombras archivos estáticos, actualiza `ESTATICOS` y sube `CACHE` (`uem-arutam-vN`) en `sw.js`; si no, los clientes conservan la copia vieja.
 - Códigos de asistencia: `P` presente, `I` injustificado, `J` justificado, `A` atraso, `N` no hay clases.
