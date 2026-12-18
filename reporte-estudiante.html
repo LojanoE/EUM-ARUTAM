@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1a3a6b">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <title>Reporte de Asistencia por Estudiante — UE "Arutam"</title>
+  <link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+  <div class="no-imprimir barra-herramientas">
+    <button id="btn-imprimir">Imprimir</button>
+    <button onclick="window.close()">Cerrar</button>
+    <span id="estado">Cargando datos...</span>
+  </div>
+
+  <div id="reporte" class="hoja-asistencia" hidden>
+    <!-- Encabezado institucional -->
+    <div class="encabezado">
+      <div class="enc-izquierda">
+        <p class="linea-principal">UNIDAD EDUCATIVA "ARUTAM"</p>
+        <p>EL PANGUI - ZAMORA CHINCHIPE - ECUADOR</p>
+        <p>INSPECCIÓN PERIODO ACADÉMICO 2026 - 2027</p>
+      </div>
+      <table class="enc-datos">
+        <tr><td class="etq">ESTUDIANTE</td><td id="d-estudiante"></td></tr>
+        <tr><td class="etq">DESDE</td><td id="d-desde"></td></tr>
+        <tr><td class="etq">HASTA</td><td id="d-hasta"></td></tr>
+        <tr><td class="etq">DOCUMENTO</td><td id="d-documento"></td></tr>
+      </table>
+    </div>
+
+    <p class="linea-info">
+      <span><strong>GRADO:</strong> <span id="i-grado"></span></span>
+      <span><strong>SECCIÓN:</strong> <span id="i-seccion"></span></span>
+      <span><strong>TUTOR:</strong> <span id="i-tutor"></span></span>
+    </p>
+
+    <!-- Totales del período -->
+    <table class="tabla tabla-nomina">
+      <thead>
+        <tr>
+          <th>DÍAS REGISTRADOS</th><th>DÍAS ASISTIDOS</th><th>% ASISTENCIA</th>
+          <th>PRESENTE</th><th>JUSTIFICADO</th><th>INJUSTIFICADO</th><th>ATRASO</th>
+        </tr>
+      </thead>
+      <tbody><tr id="fila-totales"></tr></tbody>
+    </table>
+
+    <!-- Detalle de faltas y atrasos -->
+    <p class="observaciones"><strong>DETALLE DE FALTAS Y ATRASOS</strong></p>
+    <table class="tabla tabla-nomina">
+      <thead>
+        <tr>
+          <th>FECHA</th><th>DÍA</th><th>HORA</th><th>CÓDIGO</th>
+          <th>GRADO EN ESA FECHA</th><th>OBSERVACIÓN</th>
+        </tr>
+      </thead>
+      <tbody id="tbody-faltas"></tbody>
+    </table>
+
+    <p class="observaciones">
+      OBSERVACIONES: <span class="linea-puntos"></span>
+    </p>
+
+    <!-- Firmas -->
+    <div class="firmas">
+      <div class="firma">
+        <p class="firma-linea"></p>
+        <p id="f-nombre"></p>
+        <p id="f-cargo"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Service worker: permite abrir esta hoja sin internet.
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  </script>
+  <script type="module" src="js/reporte-estudiante.js"></script>
+</body>
+</html>

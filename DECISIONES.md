@@ -6,6 +6,13 @@ los pendientes. Las entradas más recientes van arriba.
 
 ---
 
+## 2026-12-18 · v1.26.0 — Reporte de asistencia por estudiante
+- Pedido: poder imprimir la asistencia de un solo estudiante (antes solo había el
+  reporte consolidado del grado).
+- Se abre desde la ficha del estudiante, con rango desde/hasta (por defecto, el mes en curso).
+- Trae totales y detalle de faltas/atrasos; no el día por día completo.
+- Usa las mismas consultas que `reporte.js`, así que `offline.js` no cambió.
+
 ## 2026-10-27 · v1.24.0 — Tamaño de letra y alto contraste
 - Pedido: más opciones de usabilidad para usuarios de unos 48 años, en PC y celular.
 - Decisión: la preferencia se guarda por **dispositivo** (`localStorage`, clave

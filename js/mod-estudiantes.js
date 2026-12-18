@@ -2,7 +2,7 @@
 import {
   obtenerGrados, obtenerTodosLosEstudiantes, obtenerTodasLasAsistencias,
   indicePorEstudiante, resumenEstudiante, agregarEstudiante,
-  actualizarEstudiante, diaDeFecha, CODIGOS_DESC, esc
+  actualizarEstudiante, diaDeFecha, fechaHoy, CODIGOS_DESC, esc
 } from "./data.js";
 import { notificarOk, notificarError, confirmarAccion } from "./notificaciones.js";
 
@@ -150,10 +150,34 @@ export async function initEstudiantes(contenedor, ctx) {
               </tr>`).join("")}
           </tbody>
         </table>`}
-        <div class="fila-acciones">
+        <div class="fila-acciones" style="align-items:flex-end; flex-wrap:wrap; gap:0.6rem;">
+          <div>
+            <label for="ficha-desde">Reporte: desde</label>
+            <input type="date" id="ficha-desde" value="${fechaHoy().slice(0, 8)}01">
+          </div>
+          <div>
+            <label for="ficha-hasta">hasta</label>
+            <input type="date" id="ficha-hasta" value="${fechaHoy()}">
+          </div>
+          <button class="secundario" id="ficha-imprimir">Imprimir reporte</button>
           <button class="secundario" id="ficha-cerrar">Cerrar ficha</button>
         </div>
       </div>`;
+    fichaContenedor.querySelector("#ficha-imprimir").addEventListener("click", () => {
+      const desde = fichaContenedor.querySelector("#ficha-desde").value;
+      const hasta = fichaContenedor.querySelector("#ficha-hasta").value;
+      if (!desde || !hasta) {
+        notificarError("Indique ambas fechas del rango.");
+        return;
+      }
+      if (desde > hasta) {
+        notificarError("La fecha 'desde' no puede ser posterior a 'hasta'.");
+        return;
+      }
+      window.open(`reporte-estudiante.html?grado=${encodeURIComponent(est.grado)}` +
+        `&id=${encodeURIComponent(est.id)}` +
+        `&desde=${encodeURIComponent(desde)}&hasta=${encodeURIComponent(hasta)}`, "_blank");
+    });
     fichaContenedor.querySelector("#ficha-cerrar")
       .addEventListener("click", () => { fichaContenedor.replaceChildren(); });
     fichaContenedor.scrollIntoView({ behavior: "smooth" });

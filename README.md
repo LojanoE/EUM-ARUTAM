@@ -17,6 +17,7 @@ index.html            Login
 app.html              Plataforma (shell con menú lateral y módulos)
 imprimir.html         Reporte diario imprimible (formato de la hoja IMPRIMIR)
 reporte.html          Reporte consolidado por rango de fechas (imprimible/CSV)
+reporte-estudiante.html  Reporte de asistencia de un estudiante por rango (se abre desde su ficha)
 libreta.html          Libreta de calificaciones por estudiante o grado (imprimir/PDF/compartir)
 js/                   firebase-config, auth, data, version, notificaciones, app (shell)
 js/mod-dashboard.js   Resumen por grado, alertas y ranking de inasistencias
